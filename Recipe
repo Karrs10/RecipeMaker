@@ -96,8 +96,7 @@ public class Recipe {
     public double getTotalCarbs() {
     	double total = 0;
         for (Ingredient i : ingredients) {
-            total += i.getCalories();
-        }
+            total += i.getCarbs();        }
         return total;
     }
 
