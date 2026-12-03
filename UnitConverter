@@ -1,0 +1,25 @@
+/**
+ * Uncomment following line on eclipse.
+ */
+//package recipeCalorieCalculator;
+/**
+ * Converts weight units. Used to show a recipe's total weight.
+ * (Volume units like cup/tbsp can't be turned into grams without knowing
+ * the ingredient, so toGrams returns 0 for them.)
+ */
+public class UnitConverter {
+
+    public static double toGrams(double quantity, String unit) {
+        switch (unit) {
+            case "g":  return quantity;
+            case "kg": return quantity * 1000;
+            case "oz": return quantity * 28.3495;
+            case "lb": return quantity * 453.592;
+            default:   return 0;   // not a weight unit
+        }
+    }
+
+    public static double toOunces(double grams) {
+        return grams / 28.3495;
+    }
+}

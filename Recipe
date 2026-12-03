@@ -1,0 +1,133 @@
+/**
+ * The program doesn't like it when this following line is in the code but
+ * it is necessary for the program to run on eclipse.
+
+//package recipeCalorieCalculator;
+
+import java.util.ArrayList;
+
+/** A recipe: name, ingredients, servings, and notes. */
+public class Recipe {
+
+    private String name;
+    private ArrayList<Ingredient> ingredients;
+    private int servings;
+    private String servingDescription;
+    private String notes;
+    
+    /**
+     * Constructor for Recipes:
+     * 
+     * @param name: Name of the recipe
+     * @param servings: How many of the recommended amount of the dish
+     * can be served
+     * @param servingDescription: description of what is contained within
+     * one serving
+     * @param notes: Any notes on the recipe the user would like to add
+     */
+    public Recipe(String name, int servings, String servingDescription, String notes) {
+        this.name = name;
+        this.servings = servings;
+        this.servingDescription = servingDescription;
+        this.notes = notes;
+        this.ingredients = new ArrayList<Ingredient>();
+    }
+    
+    /**
+     * Adds an ingredient to the list of ingredients in a recipe
+     */
+    public void addIngredient(Ingredient ingredient) {
+        ingredients.add(ingredient);
+    }
+    
+    /**
+     * Removes an ingredient from the list of ingredients in a recipe
+     */
+    public void removeIngredient(Ingredient ingredient) {
+        ingredients.remove(ingredient);
+    }
+
+    public ArrayList<Ingredient> getIngredients() {
+        return ingredients;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getServings() {
+        return servings;
+    }
+
+    public String getServingDescription() {
+        return servingDescription;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+    
+    /**
+     * @return The total amount of calories within every single ingredient in
+     * the recipe
+     */
+    public double getTotalCalories() {
+        double total = 0;
+        for (Ingredient i : ingredients) {
+            total += i.getCalories();
+        }
+        return total;
+    }
+    
+    /**
+     * @return Total amount of calories within every serving of the recipe
+     */
+    public double getCaloriesPerServing() {
+        return getTotalCalories() / servings;
+    }
+
+    public double getTotalProtein() {
+    	double total = 0;
+        for (Ingredient i : ingredients) {
+            total += i.getProtein();
+        }
+        return total;
+    }
+    public double getTotalCarbs() {
+    	double total = 0;
+        for (Ingredient i : ingredients) {
+            total += i.getCalories();
+        }
+        return total;
+    }
+
+    public double getTotalFat() {
+    double total = 0;
+    for (Ingredient i : ingredients) {
+        total += i.getFat();
+    }
+    return total;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setServings(int servings) {
+        this.servings = servings;
+    }
+
+    public void setServingDescription(String description) {
+        this.servingDescription = description;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    /** This is what shows up in combo boxes and lists. */
+    @Override
+    public String toString() {
+        return name;
+    }
+}

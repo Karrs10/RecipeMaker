@@ -1,4 +1,4 @@
-package recipeCalorieCalculator;
+
 
 /**
  * One ingredient in a recipe.

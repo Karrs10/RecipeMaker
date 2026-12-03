@@ -1,0 +1,362 @@
+/**
+ * uncomment following line on eclipse.
+ */
+//package recipeCalorieCalculator;
+
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.io.IOException;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.border.EmptyBorder;
+import java.awt.Color;
+import javax.swing.JTextArea;
+import java.awt.Dimension;
+import javax.swing.JLayeredPane;
+
+/**
+ * Main window for the Recipe & Calorie Calculator.
+ * Each show...() method clears the window and builds one screen.
+ *
+ * WHAT WORKS NOW:
+ *   Welcome screen, main menu, creating a recipe, and the calorie calculator.
+ *
+ * TEAM TASKS (search for "TODO [Task"):
+ *   Task 1 - Save/load recipes to a file (RecipeManager) + check user input for mistakes
+ *   Task 2 - Saved Recipes screen + Remove ingredient button + notes/serving description fields
+ *   Task 3 - Advanced Calculator (protein, carbs, fat) + total weight using UnitConverter
+ */
+public class RecipeGUI extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private static final String FILE_NAME = "recipes.txt";
+    private static final String[] UNITS = {"g", "kg", "oz", "lb", "tsp", "tbsp", "cup", "each"};
+
+    private RecipeManager manager;
+    private JPanel contentPane;
+    private Recipe currentRecipe;
+
+    private JTextField recipeNameField;
+    private JTextField servingsField;
+    private JTextField ingredientNameField;
+    private JTextField quantityField;
+    private JTextField caloriesField;
+    private JComboBox<String> unitSelector;
+    private JTable ingredientTable;
+    private DefaultTableModel tableModel;
+    private JLabel resultLabel;
+	private JTextArea txtrInstructionTextArea;
+	private JTextArea textServingDesc;
+
+    public static void main(String[] args) {
+        RecipeManager manager = new RecipeManager();
+        try {
+            manager.loadRecipes(FILE_NAME);
+        } catch (IOException e) {
+            // no file yet, start with an empty list
+        }
+        RecipeGUI frame = new RecipeGUI(manager);
+        frame.setVisible(true);
+    }
+
+    public RecipeGUI(RecipeManager manager) {
+        this.manager = manager;
+        setTitle("Recipe & Calorie Calculator");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(800, 600);
+        setLocationRelativeTo(null);
+
+        contentPane = new JPanel(new BorderLayout(10, 10));
+        setContentPane(contentPane);
+
+        showWelcomeScreen();
+    }
+
+    // ---------------- Screens ----------------
+
+    public void showWelcomeScreen() {
+        startScreen("Recipe & Calorie Calculator");
+
+        JPanel center = new JPanel();
+        JButton startButton = new JButton("Get Started");
+        startButton.addActionListener(e -> showMainMenu());
+        center.add(startButton);
+
+        contentPane.add(center, BorderLayout.CENTER);
+        finishScreen();
+    }
+
+    public void showMainMenu() {
+        startScreen("Main Menu");
+
+        JPanel buttons = new JPanel(new GridLayout(5, 1, 10, 10));
+
+        JButton newButton = new JButton("Create New Recipe");
+        newButton.addActionListener(e -> showRecipeEditor());
+        buttons.add(newButton);
+
+        JButton savedButton = new JButton("Saved Recipes");
+        savedButton.addActionListener(e -> showSavedRecipes());
+        buttons.add(savedButton);
+
+        JButton calcButton = new JButton("Calorie Calculator");
+        calcButton.addActionListener(e -> showCalorieCalculator());
+        buttons.add(calcButton);
+
+        JButton advancedButton = new JButton("Advanced Calculator");
+        advancedButton.addActionListener(e -> showAdvancedCalculator());
+        buttons.add(advancedButton);
+
+        JButton exitButton = new JButton("Exit");
+        exitButton.addActionListener(e -> System.exit(0));
+        buttons.add(exitButton);
+
+        JPanel center = new JPanel();
+        center.add(buttons);
+        contentPane.add(center, BorderLayout.CENTER);
+        finishScreen();
+    }
+
+    public void showRecipeEditor() {
+        startScreen("Create Recipe");
+        currentRecipe = new Recipe("", 1, "", "");
+
+        // Top row: recipe name and servings
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        top.add(new JLabel("Recipe Name:"));
+        recipeNameField = new JTextField(20);
+        top.add(recipeNameField);
+        top.add(new JLabel("Servings:"));
+        servingsField = new JTextField(5);
+        top.add(servingsField);
+        // TODO [Task 2]: add text fields for serving description and notes
+
+        // Middle: the ingredient table
+        tableModel = new DefaultTableModel(new Object[] {"Ingredient", "Qty", "Unit", "Cal/Unit", "Calories"}, 0);
+
+        // Row for typing in a new ingredient
+        JPanel addRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        addRow.add(new JLabel("Ingredient:"));
+        ingredientNameField = new JTextField(12);
+        addRow.add(ingredientNameField);
+        addRow.add(new JLabel("Qty:"));
+        quantityField = new JTextField(5);
+        addRow.add(quantityField);
+        unitSelector = new JComboBox<String>(UNITS);
+        addRow.add(unitSelector);
+        addRow.add(new JLabel("Cal/Unit:"));
+        caloriesField = new JTextField(5);
+        addRow.add(caloriesField);
+        JButton addButton = new JButton("Add");
+        addButton.addActionListener(e -> addIngredient());
+        addRow.add(addButton);
+        // TODO [Task 2]: add a "Remove Selected" button that removes the selected table row
+
+        JPanel middle = new JPanel(new BorderLayout());
+        middle.add(addRow, BorderLayout.SOUTH);
+
+        // Bottom: buttons
+        JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> showMainMenu());
+        bottom.add(backButton);
+        JButton saveButton = new JButton("Save Recipe");
+        saveButton.addActionListener(e -> saveRecipe());
+        bottom.add(saveButton);
+
+        JPanel center = new JPanel(new BorderLayout());
+        center.add(top, BorderLayout.NORTH);
+        center.add(middle, BorderLayout.CENTER);
+        
+        JPanel panel = new JPanel();
+        middle.add(panel, BorderLayout.CENTER);
+        panel.setLayout(new BorderLayout(0, 0));
+        ingredientTable = new JTable(tableModel);
+        JScrollPane scrollPane = new JScrollPane(ingredientTable);
+        panel.add(scrollPane, BorderLayout.WEST);
+        
+        JPanel userTextPanel = new JPanel();
+        panel.add(userTextPanel, BorderLayout.CENTER);
+        userTextPanel.setLayout(new BorderLayout(0, 0));
+        
+        JLabel lblRecipeInstructions = new JLabel("Recipe Instructions:");
+        lblRecipeInstructions.setBorder(new EmptyBorder(3, 0, 3, 0));
+        lblRecipeInstructions.setHorizontalAlignment(SwingConstants.CENTER);
+        userTextPanel.add(lblRecipeInstructions, BorderLayout.NORTH);
+        
+        JScrollPane scrollRecipeInstructions = new JScrollPane();
+        userTextPanel.add(scrollRecipeInstructions, BorderLayout.CENTER);
+        
+        txtrInstructionTextArea = new JTextArea();
+        txtrInstructionTextArea.setColumns(20);
+        txtrInstructionTextArea.setBackground(new Color(245, 245, 220));
+        txtrInstructionTextArea.setLineWrap(true);
+        scrollRecipeInstructions.setViewportView(txtrInstructionTextArea);
+        
+        JScrollPane scrollServingDesc = new JScrollPane();
+        userTextPanel.add(scrollServingDesc, BorderLayout.SOUTH);
+        
+        JLabel lblServingDesc = new JLabel("Description of Serving Size:");
+        lblServingDesc.setHorizontalAlignment(SwingConstants.CENTER);
+        lblServingDesc.setBorder(new EmptyBorder(3, 0, 3, 0));
+        scrollServingDesc.setColumnHeaderView(lblServingDesc);
+        
+        textServingDesc = new JTextArea();
+        textServingDesc.setLineWrap(true);
+        textServingDesc.setWrapStyleWord(true);
+        textServingDesc.setRows(5);
+        textServingDesc.setBackground(new Color(245, 245, 220));
+        scrollServingDesc.setViewportView(textServingDesc);
+        center.add(bottom, BorderLayout.SOUTH);
+        contentPane.add(center, BorderLayout.CENTER);
+        finishScreen();
+    }
+
+    public void showCalorieCalculator() {
+        startScreen("Calorie Calculator");
+
+        if (manager.getRecipes().isEmpty()) {
+            contentPane.add(new JLabel("No recipes yet. Create one first!", SwingConstants.CENTER),
+                    BorderLayout.CENTER);
+            addBackButton();
+            finishScreen();
+            return;
+        }
+
+        // Drop-down list of recipes
+        JComboBox<Recipe> picker = new JComboBox<Recipe>(manager.getRecipes().toArray(new Recipe[0]));
+        if (currentRecipe != null && manager.getRecipes().contains(currentRecipe)) {
+            picker.setSelectedItem(currentRecipe);
+        }
+        picker.addActionListener(e -> displayResults((Recipe) picker.getSelectedItem()));
+
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        top.add(new JLabel("Recipe:"));
+        top.add(picker);
+
+        tableModel = new DefaultTableModel(new Object[] {"Ingredient", "Qty", "Unit", "Cal/Unit", "Calories"}, 0);
+        ingredientTable = new JTable(tableModel);
+        resultLabel = new JLabel();
+
+        JPanel center = new JPanel(new BorderLayout());
+        center.add(top, BorderLayout.NORTH);
+        center.add(new JScrollPane(ingredientTable), BorderLayout.CENTER);
+        center.add(resultLabel, BorderLayout.SOUTH);
+        contentPane.add(center, BorderLayout.CENTER);
+        addBackButton();
+
+        displayResults((Recipe) picker.getSelectedItem());
+        finishScreen();
+    }
+
+    public void showAdvancedCalculator() {
+        startScreen("Advanced Calculator");
+        // TODO [Task 3]: build this screen.
+        // Idea: pick a recipe, show a table of protein/carbs/fat for each ingredient,
+        // and show the totals using recipe.getTotalProtein(), getTotalCarbs(), getTotalFat().
+        // You'll also need protein/carbs/fat text fields in the Create Recipe screen
+        // (right now addIngredient() passes 0 for those).
+        contentPane.add(new JLabel("Coming soon!", SwingConstants.CENTER), BorderLayout.CENTER);
+        addBackButton();
+        finishScreen();
+    }
+
+    public void showSavedRecipes() {
+        startScreen("Saved Recipes");
+        // TODO [Task 2]: build this screen.
+        // Idea: a JList of manager.getRecipes() with buttons to Open
+        // (go to the calorie calculator) and Delete (manager.removeRecipe).
+        contentPane.add(new JLabel("Coming soon!", SwingConstants.CENTER), BorderLayout.CENTER);
+        addBackButton();
+        finishScreen();
+    }
+
+    /** Fills the table and result label for one recipe. */
+    public void displayResults(Recipe recipe) {
+        currentRecipe = recipe;
+        tableModel.setRowCount(0);
+        for (Ingredient i : recipe.getIngredients()) {
+            tableModel.addRow(new Object[] {i.getName(), i.getQuantity(), i.getUnit(),
+                    i.getCaloriesPerUnit(), i.getCalories()});
+        }
+        resultLabel.setText("Total: " + recipe.getTotalCalories() + " calories   |   "
+                + "Servings: " + recipe.getServings() + "   |   "
+                + "Per serving: " + recipe.getCaloriesPerServing() + " calories");
+        // TODO [Task 1]: round the numbers (try String.format("%.0f", number))
+        // TODO [Task 3]: also show total weight using UnitConverter.toGrams() and toOunces()
+    }
+
+    // ---------------- Button actions ----------------
+
+    private void addIngredient() {
+        // TODO [Task 1]: check for mistakes (empty name, letters instead of numbers)
+        // and show a message with JOptionPane instead of crashing.
+        String name = ingredientNameField.getText();
+        double qty = Double.parseDouble(quantityField.getText());
+        double cal = Double.parseDouble(caloriesField.getText());
+        String unit = (String) unitSelector.getSelectedItem();
+
+        Ingredient ingredient = new Ingredient(name, qty, unit, cal, 0, 0, 0);
+        currentRecipe.addIngredient(ingredient);
+        tableModel.addRow(new Object[] {name, qty, unit, cal, ingredient.getCalories()});
+
+        ingredientNameField.setText("");
+        quantityField.setText("");
+        caloriesField.setText("");
+    }
+
+    private void saveRecipe() {
+        // TODO [Task 1]: check that the name isn't empty and servings is a number above 0
+        currentRecipe.setName(recipeNameField.getText());
+        currentRecipe.setServings(Integer.parseInt(servingsField.getText()));
+        currentRecipe.setNotes(txtrInstructionTextArea.getText());
+        currentRecipe.setServingDescription(textServingDesc.getText());
+        System.out.println(currentRecipe.getNotes());
+        System.out.println(currentRecipe.getServingDescription());
+        manager.addRecipe(currentRecipe);
+
+        try {
+            manager.saveRecipes(FILE_NAME);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Could not save: " + e.getMessage());
+        }
+        showCalorieCalculator();
+    }
+
+    // ---------------- Helpers ----------------
+
+    /** Clears the window and puts a title at the top. */
+    private void startScreen(String title) {
+        contentPane.removeAll();
+        JLabel titleLabel = new JLabel(title, SwingConstants.CENTER);
+        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 26));
+        contentPane.add(titleLabel, BorderLayout.NORTH);
+    }
+
+    /** Redraws the window after a screen is built. */
+    private void finishScreen() {
+        contentPane.revalidate();
+        contentPane.repaint();
+    }
+
+    /** Adds a Back button at the bottom that goes to the main menu. */
+    private void addBackButton() {
+        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> showMainMenu());
+        row.add(backButton);
+        contentPane.add(row, BorderLayout.SOUTH);
+    }
+}

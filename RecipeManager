@@ -1,0 +1,47 @@
+package recipeCalorieCalculator;
+
+import java.io.IOException;
+import java.util.ArrayList;
+
+/** Holds all recipes. Saving/loading to a file is not done yet (Task 1). */
+public class RecipeManager {
+
+    private ArrayList<Recipe> recipes;
+    
+    /**
+     * Constructor for RecipeManager, initializes a new ArrayList of type
+     * Recipe
+     */
+    public RecipeManager() {
+        recipes = new ArrayList<Recipe>();
+    }
+
+    public void addRecipe(Recipe recipe) {
+        recipes.add(recipe);
+    }
+
+    public void removeRecipe(Recipe recipe) {
+        recipes.remove(recipe);
+    }
+
+    public ArrayList<Recipe> getRecipes() {
+        return recipes;
+    }
+
+    // TODO [Task 1]: write every recipe and its ingredients to a text file.
+    // Hint: use PrintWriter + FileWriter. One idea for the file layout:
+    //   RECIPE|name|servings|servingDescription|notes
+    //   ING|name|quantity|unit|calories|protein|carbs|fat
+    //   END
+    // The GUI already calls this method when a recipe is saved.
+    public void saveRecipes(String fileName) throws IOException {
+
+    }
+
+    // TODO [Task 1]: read the file back in and rebuild the recipes list.
+    // Hint: use BufferedReader + FileReader, and line.split("\\|") to break up each line.
+    // main() in RecipeGUI already calls this when the program starts.
+    public void loadRecipes(String fileName) throws IOException {
+
+    }
+}
