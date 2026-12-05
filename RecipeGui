@@ -349,7 +349,7 @@ public class RecipeGUI extends JFrame {
     /** Redraws the window after a screen is built. */
     private void finishScreen() {
         contentPane.revalidate();
-        contentPan	e.repaint();
+        contentPane.repaint();
     }
 
     /** Adds a Back button at the bottom that goes to the main menu. */
