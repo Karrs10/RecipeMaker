@@ -1,10 +1,5 @@
 package recipeCalorieCalculator;
 
-/**
- * uncomment following line on eclipse.
- */
-//package recipeCalorieCalculator;
-
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -95,7 +90,7 @@ public class RecipeGUI extends JFrame {
         JPanel center = new JPanel();
         center.setBackground(new Color(0, 0, 0));
         JButton startButton = new JButton("Get Started");
-        startButton.setFont(new Font("Tahoma", Font.PLAIN, 18));
+        startButton.setFont(new Font("Tahoma", Font.PLAIN, 24));
         startButton.addActionListener(e -> showMainMenu());
         center.add(startButton);
 
@@ -354,7 +349,7 @@ public class RecipeGUI extends JFrame {
     /** Redraws the window after a screen is built. */
     private void finishScreen() {
         contentPane.revalidate();
-        contentPane.repaint();
+        contentPan	e.repaint();
     }
 
     /** Adds a Back button at the bottom that goes to the main menu. */
