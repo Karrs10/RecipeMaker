@@ -1,11 +1,6 @@
-/**
- * The program doesn't like it when this following line is in the code but
- * it is necessary for the program to run on eclipse.
-
-//package recipeCalorieCalculator;
+package recipeCalorieCalculator;
 
 import java.util.ArrayList;
-
 /** A recipe: name, ingredients, servings, and notes. */
 public class Recipe {
 
