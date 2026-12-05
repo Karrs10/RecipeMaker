@@ -1,3 +1,5 @@
+package recipeCalorieCalculator;
+
 /**
  * uncomment following line on eclipse.
  */
@@ -79,6 +81,7 @@ public class RecipeGUI extends JFrame {
         setLocationRelativeTo(null);
 
         contentPane = new JPanel(new BorderLayout(10, 10));
+        contentPane.setBackground(new Color(0, 0, 0));
         setContentPane(contentPane);
 
         showWelcomeScreen();
@@ -90,7 +93,9 @@ public class RecipeGUI extends JFrame {
         startScreen("Recipe & Calorie Calculator");
 
         JPanel center = new JPanel();
+        center.setBackground(new Color(0, 0, 0));
         JButton startButton = new JButton("Get Started");
+        startButton.setFont(new Font("Tahoma", Font.PLAIN, 18));
         startButton.addActionListener(e -> showMainMenu());
         center.add(startButton);
 
@@ -341,6 +346,7 @@ public class RecipeGUI extends JFrame {
     private void startScreen(String title) {
         contentPane.removeAll();
         JLabel titleLabel = new JLabel(title, SwingConstants.CENTER);
+        titleLabel.setForeground(new Color(255, 255, 255));
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 26));
         contentPane.add(titleLabel, BorderLayout.NORTH);
     }
