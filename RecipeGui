@@ -102,28 +102,35 @@ public class RecipeGUI extends JFrame {
         startScreen("Main Menu");
 
         JPanel buttons = new JPanel(new GridLayout(5, 1, 10, 10));
+        buttons.setBackground(Color.BLACK);
 
         JButton newButton = new JButton("Create New Recipe");
+        newButton.setFont(new Font("Tahoma", Font.PLAIN, 24));
         newButton.addActionListener(e -> showRecipeEditor());
         buttons.add(newButton);
 
         JButton savedButton = new JButton("Saved Recipes");
+        savedButton.setFont(new Font("Tahoma", Font.PLAIN, 24));
         savedButton.addActionListener(e -> showSavedRecipes());
         buttons.add(savedButton);
 
         JButton calcButton = new JButton("Calorie Calculator");
+        calcButton.setFont(new Font("Tahoma", Font.PLAIN, 24));
         calcButton.addActionListener(e -> showCalorieCalculator());
         buttons.add(calcButton);
 
         JButton advancedButton = new JButton("Advanced Calculator");
+        advancedButton.setFont(new Font("Tahoma", Font.PLAIN, 24));
         advancedButton.addActionListener(e -> showAdvancedCalculator());
         buttons.add(advancedButton);
 
         JButton exitButton = new JButton("Exit");
+        exitButton.setFont(new Font("Tahoma", Font.PLAIN, 24));
         exitButton.addActionListener(e -> System.exit(0));
         buttons.add(exitButton);
 
         JPanel center = new JPanel();
+        center.setBackground(Color.BLACK);
         center.add(buttons);
         contentPane.add(center, BorderLayout.CENTER);
         finishScreen();
