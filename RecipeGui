@@ -148,26 +148,48 @@ public class RecipeGUI extends JFrame {
         top.add(new JLabel("Servings:"));
         servingsField = new JTextField(5);
         top.add(servingsField);
-        // TODO [Task 2]: add text fields for serving description and notes
 
         // Middle: the ingredient table
         tableModel = new DefaultTableModel(new Object[] {"Ingredient", "Qty", "Unit", "Cal/Unit", "Calories"}, 0);
 
         // Row for typing in a new ingredient
-        JPanel addRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        FlowLayout fl_addRow = new FlowLayout(FlowLayout.LEFT);
+        JPanel addRow = new JPanel(fl_addRow);
         addRow.add(new JLabel("Ingredient:"));
         ingredientNameField = new JTextField(12);
         addRow.add(ingredientNameField);
         addRow.add(new JLabel("Qty:"));
-        quantityField = new JTextField(5);
+        quantityField = new JTextField(3);
         addRow.add(quantityField);
         unitSelector = new JComboBox<String>(UNITS);
         addRow.add(unitSelector);
         addRow.add(new JLabel("Cal/Unit:"));
-        caloriesField = new JTextField(5);
+        caloriesField = new JTextField(2);
         addRow.add(caloriesField);
         JButton addButton = new JButton("Add");
         addButton.addActionListener(e -> addIngredient());
+        
+        JLabel proteinFieldLabel = new JLabel("Protein/Unit:");
+        addRow.add(proteinFieldLabel);
+        
+        proteinField = new JTextField();
+        proteinField.setPreferredSize(new Dimension(46, 20));
+        addRow.add(proteinField);
+        proteinField.setColumns(2);
+        
+        JLabel carbsFieldLabel = new JLabel("Carbs/Unit:");
+        addRow.add(carbsFieldLabel);
+        
+        carbsField = new JTextField();
+        addRow.add(carbsField);
+        carbsField.setColumns(2);
+        
+        JLabel fatFieldLabel = new JLabel("Fat/Unit:");
+        addRow.add(fatFieldLabel);
+        
+        fatField = new JTextField();
+        addRow.add(fatField);
+        fatField.setColumns(2);
         addRow.add(addButton);
         // TODO [Task 2]: add a "Remove Selected" button that removes the selected table row
 
