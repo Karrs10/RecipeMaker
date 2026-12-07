@@ -293,16 +293,19 @@ public class RecipeGUI extends JFrame {
     /** Fills the table and result label for one recipe. */
     public void displayResults(Recipe recipe) {
         currentRecipe = recipe;
+        System.out.println(recipe);
         tableModel.setRowCount(0);
         for (Ingredient i : recipe.getIngredients()) {
-            tableModel.addRow(new Object[] {i.getName(), i.getQuantity(), i.getUnit(),
-                    i.getCaloriesPerUnit(), i.getCalories()});
+        	System.out.println(i);
+        	tableModel.addRow(new Object[] {i.getName(), String.format("%.0f", i.getQuantity()), i.getUnit(),
+                 String.format("%.0f", i.getCaloriesPerUnit()), String.format("%.0f", i.getCalories()), 
+                 String.format("%.0f", i.getProtein()), String.format("%.0f", i.getCarbs()), String.format("%.0f", i.getFat())});
+        	
         }
-        resultLabel.setText("Total: " + recipe.getTotalCalories() + " calories   |   "
+        resultLabel.setText("Total: " + String.format("%.0f", recipe.getTotalCalories()) + " calories   |  BLUEEE "
                 + "Servings: " + recipe.getServings() + "   |   "
-                + "Per serving: " + recipe.getCaloriesPerServing() + " calories");
-        // TODO [Task 1]: round the numbers (try String.format("%.0f", number))
-        // TODO [Task 3]: also show total weight using UnitConverter.toGrams() and toOunces()
+                + "Per serving: " + String.format("%.0f", recipe.getCaloriesPerServing()) + " calories   |   "
+                + "Ounces: " + String.format("%.1f", UnitConverter.toOunces(UnitConverter.getTotalWeight(recipe.getIngredients()))));
     }
 
     // ---------------- Button actions ----------------
