@@ -34,6 +34,7 @@ import javax.swing.JLayeredPane;
  *   Task 1 - Save/load recipes to a file (RecipeManager) + check user input for mistakes
  *   Task 2 - Saved Recipes screen + Remove ingredient button + notes/serving description fields
  *   Task 3 - Advanced Calculator (protein, carbs, fat) + total weight using UnitConverter
+ *   	
  */
 public class RecipeGUI extends JFrame {
 
@@ -56,7 +57,7 @@ public class RecipeGUI extends JFrame {
     private JLabel resultLabel;
 	private JTextArea txtrInstructionTextArea;
 	private JTextArea textServingDesc;
-    private JTextField proteinField;
+	private JTextField proteinField;
 	private JTextField carbsField;
 	private JTextField fatField;
 
@@ -364,7 +365,8 @@ public class RecipeGUI extends JFrame {
     private void addIngredient() {
         // TODO [Task 1]: check for mistakes (empty name, letters instead of numbers)
         // and show a message with JOptionPane instead of crashing.
-       if (ingredientNameField.getText().isBlank()) {
+    	
+    	if (ingredientNameField.getText().isBlank()) {
     		JOptionPane.showMessageDialog(null, "Ingredient must have a name");
     	}
     	else if (quantityField.getText().isBlank() || Double.parseDouble(quantityField.getText()) <= 0) {
@@ -385,7 +387,7 @@ public class RecipeGUI extends JFrame {
     		double fat = Double.parseDouble(fatField.getText());
     		double protein = Double.parseDouble(proteinField.getText());
         
-    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein, carbs, fat);
+    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein = 0, carbs = 0, fat = 0);
     		currentRecipe.addIngredient(ingredient);
     		tableModel.addRow(new Object[] {name, qty, unit, cal, ingredient.getCalories()});
 
@@ -397,11 +399,9 @@ public class RecipeGUI extends JFrame {
     		fatField.setText("");
     	}
     }
-    }
 
     private void saveRecipe() {
-        // TODO [Task 1]: check that the name isn't empty and servings is a number above 0
-        if (recipeNameField.getText().isBlank()) {
+    	if (recipeNameField.getText().isBlank()) {
     		JOptionPane.showMessageDialog(null, "Recipe must have a name");
     	}
     	
