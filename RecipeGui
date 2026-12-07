@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.io.IOException;
 
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -15,13 +16,15 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.border.EmptyBorder;
 import java.awt.Color;
 import javax.swing.JTextArea;
 import java.awt.Dimension;
-import javax.swing.JLayeredPane;
+//import javax.swing.JLayeredPane;
+import javax.swing.JList;
 
 /**
  * Main window for the Recipe & Calorie Calculator.
@@ -195,7 +198,6 @@ public class RecipeGUI extends JFrame {
         addRow.add(fatField);
         fatField.setColumns(2);
         addRow.add(addButton);
-        // TODO [Task 2]: add a "Remove Selected" button that removes the selected table row
 
         JPanel middle = new JPanel(new BorderLayout());
         middle.add(addRow, BorderLayout.SOUTH);
@@ -333,13 +335,69 @@ public class RecipeGUI extends JFrame {
     }
 
     public void showSavedRecipes() {
-        startScreen("Saved Recipes");
-        // TODO [Task 2]: build this screen.
-        // Idea: a JList of manager.getRecipes() with buttons to Open
-        // (go to the calorie calculator) and Delete (manager.removeRecipe).
-        contentPane.add(new JLabel("Coming soon!", SwingConstants.CENTER), BorderLayout.CENTER);
-        addBackButton();
-        finishScreen();
+    	 startScreen("Saved Recipes");
+
+    	    if (manager.getRecipes().isEmpty()) {
+    	        JLabel empty = new JLabel("No saved recipes yet.", SwingConstants.CENTER);
+    	        empty.setForeground(Color.WHITE);
+    	        contentPane.add(empty, BorderLayout.CENTER);
+    	        addBackButton();
+    	        finishScreen();
+    	        return;
+    	    }
+
+    	    // List of recipes
+    	    DefaultListModel<Recipe> listModel = new DefaultListModel<Recipe>();
+    	    for (Recipe r : manager.getRecipes()) {
+    	        listModel.addElement(r);
+    	    }
+    	    JList<Recipe> recipeList = new JList<Recipe>(listModel);
+    	    recipeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    	    recipeList.setFont(new Font("Tahoma", Font.PLAIN, 18));
+    	    contentPane.add(new JScrollPane(recipeList), BorderLayout.CENTER);
+
+    	    // Buttons
+    	    JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+    	    JButton backButton = new JButton("Back");
+    	    backButton.addActionListener(e -> showMainMenu());
+    	    row.add(backButton);
+
+    	    JButton openButton = new JButton("Open");
+    	    openButton.addActionListener(e -> {
+    	        Recipe selected = recipeList.getSelectedValue();
+    	        if (selected == null) {
+    	            JOptionPane.showMessageDialog(this, "Select a recipe first");
+    	            return;
+    	        }
+    	        currentRecipe = selected;
+    	        showCalorieCalculator();
+    	    });
+    	    row.add(openButton);
+
+    	    JButton deleteButton = new JButton("Delete");
+    	    deleteButton.addActionListener(e -> {
+    	        Recipe selected = recipeList.getSelectedValue();
+    	        if (selected == null) {
+    	            JOptionPane.showMessageDialog(this, "Select a recipe first");
+    	            return;
+    	        }
+    	        int choice = JOptionPane.showConfirmDialog(this,
+    	                "Delete \"" + selected.getName() + "\"?", "Confirm", JOptionPane.YES_NO_OPTION);
+    	        if (choice == JOptionPane.YES_OPTION) {
+    	            manager.removeRecipe(selected);
+    	            listModel.removeElement(selected);
+    	            try {
+    	                manager.saveRecipes(FILE_NAME);
+    	            } catch (IOException ex) {
+    	                JOptionPane.showMessageDialog(this, "Could not save: " + ex.getMessage());
+    	            }
+    	        }
+    	    });
+    	    row.add(deleteButton);
+
+    	    contentPane.add(row, BorderLayout.SOUTH);
+    	    finishScreen();
     }
 
     /** Fills the table and result label for one recipe. */
@@ -354,7 +412,7 @@ public class RecipeGUI extends JFrame {
                  String.format("%.0f", i.getProtein()), String.format("%.0f", i.getCarbs()), String.format("%.0f", i.getFat())});
         	
         }
-        resultLabel.setText("Total: " + String.format("%.0f", recipe.getTotalCalories()) + " calories   |  BLUEEE "
+        resultLabel.setText("Total: " + String.format("%.0f", recipe.getTotalCalories()) + " calories   |  "
                 + "Servings: " + recipe.getServings() + "   |   "
                 + "Per serving: " + String.format("%.0f", recipe.getCaloriesPerServing()) + " calories   |   "
                 + "Ounces: " + String.format("%.1f", UnitConverter.toOunces(UnitConverter.getTotalWeight(recipe.getIngredients()))));
@@ -363,8 +421,6 @@ public class RecipeGUI extends JFrame {
     // ---------------- Button actions ----------------
 
     private void addIngredient() {
-        // TODO [Task 1]: check for mistakes (empty name, letters instead of numbers)
-        // and show a message with JOptionPane instead of crashing.
     	
     	if (ingredientNameField.getText().isBlank()) {
     		JOptionPane.showMessageDialog(null, "Ingredient must have a name");
