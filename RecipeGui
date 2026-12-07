@@ -347,20 +347,30 @@ public class RecipeGUI extends JFrame {
 
     private void saveRecipe() {
         // TODO [Task 1]: check that the name isn't empty and servings is a number above 0
-        currentRecipe.setName(recipeNameField.getText());
-        currentRecipe.setServings(Integer.parseInt(servingsField.getText()));
-        currentRecipe.setNotes(txtrInstructionTextArea.getText());
-        currentRecipe.setServingDescription(textServingDesc.getText());
-        System.out.println(currentRecipe.getNotes());
-        System.out.println(currentRecipe.getServingDescription());
-        manager.addRecipe(currentRecipe);
+        if (recipeNameField.getText().isBlank()) {
+    		JOptionPane.showMessageDialog(null, "Recipe must have a name");
+    	}
+    	
+    	else if (Integer.parseInt(servingsField.getText()) <= 0) {
+    	    JOptionPane.showMessageDialog(null, "Recipe must contain a positive amount of servings");
+    	   }
+    	
+    	else {
+    		currentRecipe.setName(recipeNameField.getText());
+    		currentRecipe.setServings(Integer.parseInt(servingsField.getText()));
+    		currentRecipe.setNotes(txtrInstructionTextArea.getText());
+    		currentRecipe.setServingDescription(textServingDesc.getText());
+    		System.out.println(currentRecipe.getNotes());
+    		System.out.println(currentRecipe.getServingDescription());
+    		manager.addRecipe(currentRecipe);
 
-        try {
-            manager.saveRecipes(FILE_NAME);
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Could not save: " + e.getMessage());
-        }
-        showCalorieCalculator();
+    		try {
+    			manager.saveRecipes(FILE_NAME);
+    		} catch (IOException e) {
+    			JOptionPane.showMessageDialog(this, "Could not save: " + e.getMessage());
+    		}
+    		showCalorieCalculator();
+    	}
     }
 
     // ---------------- Helpers ----------------
