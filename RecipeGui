@@ -56,6 +56,9 @@ public class RecipeGUI extends JFrame {
     private JLabel resultLabel;
 	private JTextArea txtrInstructionTextArea;
 	private JTextArea textServingDesc;
+    private JTextField proteinField;
+	private JTextField carbsField;
+	private JTextField fatField;
 
     public static void main(String[] args) {
         RecipeManager manager = new RecipeManager();
