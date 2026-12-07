@@ -2,6 +2,7 @@
  * Uncomment following line on eclipse.
  */
 //package recipeCalorieCalculator;
+import java.util.ArrayList;
 /**
  * Converts weight units. Used to show a recipe's total weight.
  * (Volume units like cup/tbsp can't be turned into grams without knowing
@@ -21,5 +22,13 @@ public class UnitConverter {
 
     public static double toOunces(double grams) {
         return grams / 28.3495;
+    }
+
+     public static double getTotalWeight(ArrayList<Ingredient> ingredients) {
+    	double weight = 0;
+		for (Ingredient i : ingredients) {
+			weight += toGrams(i.getQuantity(), i.getUnit());
+		}
+		return weight;
     }
 }
