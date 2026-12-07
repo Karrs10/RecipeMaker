@@ -334,7 +334,7 @@ public class RecipeGUI extends JFrame {
     		double fat = Double.parseDouble(fatField.getText());
     		double protein = Double.parseDouble(proteinField.getText());
         
-    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein = 0, carbs = 0, fat = 0);
+    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein, carbs, fat);
     		currentRecipe.addIngredient(ingredient);
     		tableModel.addRow(new Object[] {name, qty, unit, cal, ingredient.getCalories()});
 
