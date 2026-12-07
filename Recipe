@@ -1,7 +1,12 @@
 package recipeCalorieCalculator;
 
 import java.util.ArrayList;
-/** A recipe: name, ingredients, servings, and notes. */
+
+/**
+ * A recipe with a name, a list of ingredients, a number of servings,
+ * a description of one serving, and optional notes/instructions.
+ * Provides totals for calories, protein, carbs, and fat.
+ */
 public class Recipe {
 
     private String name;
@@ -11,14 +16,12 @@ public class Recipe {
     private String notes;
     
     /**
-     * Constructor for Recipes:
-     * 
-     * @param name: Name of the recipe
-     * @param servings: How many of the recommended amount of the dish
-     * can be served
-     * @param servingDescription: description of what is contained within
-     * one serving
-     * @param notes: Any notes on the recipe the user would like to add
+     * Creates a recipe with no ingredients.
+     *
+     * @param name               the name of the recipe
+     * @param servings           how many servings the recipe makes
+     * @param servingDescription what one serving contains (e.g. "2 pancakes")
+     * @param notes              instructions or other notes about the recipe
      */
     public Recipe(String name, int servings, String servingDescription, String notes) {
         this.name = name;
@@ -29,42 +32,60 @@ public class Recipe {
     }
     
     /**
-     * Adds an ingredient to the list of ingredients in a recipe
+     * Adds an ingredient to this recipe.
+     * 
+     * @param ingredient the ingredient to add
      */
     public void addIngredient(Ingredient ingredient) {
         ingredients.add(ingredient);
     }
     
     /**
-     * Removes an ingredient from the list of ingredients in a recipe
+     * Removes an ingredient from this recipe.
+     * 
+     * @param ingredient the ingredient to remove
      */
     public void removeIngredient(Ingredient ingredient) {
         ingredients.remove(ingredient);
     }
 
+    /**
+     * @return the list of ingredients in this recipe
+     */
     public ArrayList<Ingredient> getIngredients() {
         return ingredients;
     }
 
+    /**
+     * @return the name of the recipe
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @return how many servings the recipe makes
+     */
     public int getServings() {
         return servings;
     }
 
+    /**
+     * @return the description of what one serving contains
+     */
     public String getServingDescription() {
         return servingDescription;
     }
 
+    /**
+     * @return the recipe's notes or instructions
+     */
     public String getNotes() {
         return notes;
     }
     
     /**
-     * @return The total amount of calories within every single ingredient in
-     * the recipe
+     * @return the total calories of all ingredients in the recipe
      */
     public double getTotalCalories() {
         double total = 0;
@@ -75,12 +96,15 @@ public class Recipe {
     }
     
     /**
-     * @return Total amount of calories within every serving of the recipe
+     * @return the calories in one serving (total calories divided by servings)
      */
     public double getCaloriesPerServing() {
         return getTotalCalories() / servings;
     }
 
+    /**
+     * @return the total protein of all ingredients in the recipe
+     */
     public double getTotalProtein() {
     	double total = 0;
         for (Ingredient i : ingredients) {
@@ -88,6 +112,10 @@ public class Recipe {
         }
         return total;
     }
+    
+    /**
+     * @return the total carbs of all ingredients in the recipe
+     */
     public double getTotalCarbs() {
     	double total = 0;
         for (Ingredient i : ingredients) {
@@ -95,6 +123,9 @@ public class Recipe {
         return total;
     }
 
+    /**
+     * @return the total fat of all ingredients in the recipe
+     */
     public double getTotalFat() {
     double total = 0;
     for (Ingredient i : ingredients) {
@@ -103,23 +134,39 @@ public class Recipe {
     return total;
     }
 
+    /**
+     * @param name the new name of the recipe
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * @param servings the new number of servings
+     */
     public void setServings(int servings) {
         this.servings = servings;
     }
 
+    /**
+     * @param description the new description of one serving
+     */
     public void setServingDescription(String description) {
         this.servingDescription = description;
     }
 
+    /**
+     * @param notes the new notes or instructions
+     */
     public void setNotes(String notes) {
         this.notes = notes;
     }
 
-    /** This is what shows up in combo boxes and lists. */
+    /**
+     * Returns the recipe's name. This is what shows up in combo boxes and lists.
+     *
+     * @return the name of the recipe
+     */
     @Override
     public String toString() {
         return name;
