@@ -310,18 +310,39 @@ public class RecipeGUI extends JFrame {
     private void addIngredient() {
         // TODO [Task 1]: check for mistakes (empty name, letters instead of numbers)
         // and show a message with JOptionPane instead of crashing.
-        String name = ingredientNameField.getText();
-        double qty = Double.parseDouble(quantityField.getText());
-        double cal = Double.parseDouble(caloriesField.getText());
-        String unit = (String) unitSelector.getSelectedItem();
+       if (ingredientNameField.getText().isBlank()) {
+    		JOptionPane.showMessageDialog(null, "Ingredient must have a name");
+    	}
+    	else if (quantityField.getText().isBlank() || Double.parseDouble(quantityField.getText()) <= 0) {
+    		JOptionPane.showMessageDialog(null, "Ingredient must contain a positive quantity amount");
+    	}
+    	
+    	else if (caloriesField.getText().isBlank() || Double.parseDouble(caloriesField.getText()) <= 0) {
+    		JOptionPane.showMessageDialog(null, "Ingredient must contain a positive amount of calories");
+    	}
+    	
+    	
+    	else {
+    		String name = ingredientNameField.getText();
+    		double qty = Double.parseDouble(quantityField.getText());
+    		double cal = Double.parseDouble(caloriesField.getText());
+    		String unit = (String) unitSelector.getSelectedItem();
+    		double carbs = Double.parseDouble(carbsField.getText());
+    		double fat = Double.parseDouble(fatField.getText());
+    		double protein = Double.parseDouble(proteinField.getText());
+        
+    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein = 0, carbs = 0, fat = 0);
+    		currentRecipe.addIngredient(ingredient);
+    		tableModel.addRow(new Object[] {name, qty, unit, cal, ingredient.getCalories()});
 
-        Ingredient ingredient = new Ingredient(name, qty, unit, cal, 0, 0, 0);
-        currentRecipe.addIngredient(ingredient);
-        tableModel.addRow(new Object[] {name, qty, unit, cal, ingredient.getCalories()});
-
-        ingredientNameField.setText("");
-        quantityField.setText("");
-        caloriesField.setText("");
+    		ingredientNameField.setText("");
+    		quantityField.setText("");
+    		caloriesField.setText("");
+    		proteinField.setText("");
+    		carbsField.setText("");
+    		fatField.setText("");
+    	}
+    }
     }
 
     private void saveRecipe() {
