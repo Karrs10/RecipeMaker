@@ -292,13 +292,39 @@ public class RecipeGUI extends JFrame {
 
     public void showAdvancedCalculator() {
         startScreen("Advanced Calculator");
-        // TODO [Task 3]: build this screen.
-        // Idea: pick a recipe, show a table of protein/carbs/fat for each ingredient,
-        // and show the totals using recipe.getTotalProtein(), getTotalCarbs(), getTotalFat().
-        // You'll also need protein/carbs/fat text fields in the Create Recipe screen
-        // (right now addIngredient() passes 0 for those).
-        contentPane.add(new JLabel("Coming soon!", SwingConstants.CENTER), BorderLayout.CENTER);
+        if (manager.getRecipes().isEmpty()) {
+            contentPane.add(new JLabel("No recipes yet. Create one first!", SwingConstants.CENTER),
+                    BorderLayout.CENTER);
+            
+            addBackButton();
+            finishScreen();
+            return;
+        }
+        
+        //Drop down list of recipes
+        JComboBox<Recipe> picker = new JComboBox<Recipe>(manager.getRecipes().toArray(new Recipe[0]));
+        if (currentRecipe != null && manager.getRecipes().contains(currentRecipe)) {
+            picker.setSelectedItem(currentRecipe);
+        }
+        picker.addActionListener(e -> displayResults((Recipe) picker.getSelectedItem()));
+
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        top.add(new JLabel("Recipe:"));
+        top.add(picker);
+        
+        //Table with added values of Protein, Carbs, and Fat
+        tableModel = new DefaultTableModel(new Object[] {"Ingredient", "Qty", "Unit", "Cal/Unit", "Calories", "Protein", "Carbs", "Fat"}, 0);
+        ingredientTable = new JTable(tableModel);
+        resultLabel = new JLabel();
+
+        JPanel center = new JPanel(new BorderLayout());
+        center.add(top, BorderLayout.NORTH);
+        center.add(new JScrollPane(ingredientTable), BorderLayout.CENTER);
+        center.add(resultLabel, BorderLayout.SOUTH);
+        contentPane.add(center, BorderLayout.CENTER);
         addBackButton();
+
+        displayResults((Recipe) picker.getSelectedItem());
         finishScreen();
     }
 
