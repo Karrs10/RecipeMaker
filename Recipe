@@ -6,6 +6,8 @@ import java.util.ArrayList;
  * A recipe with a name, a list of ingredients, a number of servings,
  * a description of one serving, and optional notes/instructions.
  * Provides totals for calories, protein, carbs, and fat.
+ * 
+ * @authors Addie Hurst, Karrsten Hansen, Zac Maser
  */
 public class Recipe {
 

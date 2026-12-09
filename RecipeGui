@@ -23,21 +23,13 @@ import javax.swing.border.EmptyBorder;
 import java.awt.Color;
 import javax.swing.JTextArea;
 import java.awt.Dimension;
-//import javax.swing.JLayeredPane;
 import javax.swing.JList;
 
 /**
  * Main window for the Recipe & Calorie Calculator.
  * Each show...() method clears the window and builds one screen.
  *
- * WHAT WORKS NOW:
- *   Welcome screen, main menu, creating a recipe, and the calorie calculator.
- *
- * TEAM TASKS (search for "TODO [Task"):
- *   Task 1 - Save/load recipes to a file (RecipeManager) + check user input for mistakes
- *   Task 2 - Saved Recipes screen + Remove ingredient button + notes/serving description fields
- *   Task 3 - Advanced Calculator (protein, carbs, fat) + total weight using UnitConverter
- *   	
+ *@authors Addie Hurst, Karrsten Hansen, Zac Maser
  */
 public class RecipeGUI extends JFrame {
 
@@ -63,7 +55,10 @@ public class RecipeGUI extends JFrame {
 	private JTextField proteinField;
 	private JTextField carbsField;
 	private JTextField fatField;
-
+	
+	/**
+	 * Main method: loads recipes and runs GUI
+	 */
     public static void main(String[] args) {
         RecipeManager manager = new RecipeManager();
         try {
@@ -74,7 +69,10 @@ public class RecipeGUI extends JFrame {
         RecipeGUI frame = new RecipeGUI(manager);
         frame.setVisible(true);
     }
-
+    
+    /**
+     * Sets up size and look of basic GUI and starts the welcome screen
+     */
     public RecipeGUI(RecipeManager manager) {
         this.manager = manager;
         setTitle("Recipe & Calorie Calculator");
@@ -90,7 +88,10 @@ public class RecipeGUI extends JFrame {
     }
 
     // ---------------- Screens ----------------
-
+    
+    /**
+     * Displays welcome screen with one button leading to main menu
+     */
     public void showWelcomeScreen() {
         startScreen("Recipe & Calorie Calculator");
 
@@ -104,7 +105,12 @@ public class RecipeGUI extends JFrame {
         contentPane.add(center, BorderLayout.CENTER);
         finishScreen();
     }
-
+    
+    /**
+     * Displays main menu with five buttons leading to the recipeEditor,
+     * savedRecipes, calorieCalculator, advancedCalculator, and an exit button 
+     * that closes the application.
+     */
     public void showMainMenu() {
         startScreen("Main Menu");
 
@@ -142,7 +148,15 @@ public class RecipeGUI extends JFrame {
         contentPane.add(center, BorderLayout.CENTER);
         finishScreen();
     }
-
+    
+    /**
+     * recipeEditor allows users to input the name and serving size of a recipe
+     * along with instructions on how to make the recipe and a serving description.
+     * Users can add ingredient to the recipe and input the name, quantity, unit type,
+     * calories per unit, protein, carbs, and fat for each ingredient. Users can save 
+     * these recipes which adds them to the savedRecipe screen and brings the user to 
+     * the calorieCalculator screen.
+     */
     public void showRecipeEditor() {
         startScreen("Create Recipe");
         currentRecipe = new Recipe("", 1, "", "");
@@ -258,7 +272,12 @@ public class RecipeGUI extends JFrame {
         contentPane.add(center, BorderLayout.CENTER);
         finishScreen();
     }
-
+    
+    /**
+     * CalorieCalculator displays the inputs of recipeEditor in a concise 
+     * table and calculates the weight of the recipe. Shows empty screen if 
+     * no recipes exist.
+     */
     public void showCalorieCalculator() {
         startScreen("Calorie Calculator");
 
@@ -295,7 +314,12 @@ public class RecipeGUI extends JFrame {
         displayResults((Recipe) picker.getSelectedItem());
         finishScreen();
     }
-
+    
+    /**
+     * advancedCalculator does everything calorie calculator does with the 
+     * added inputs of protein, carbs, and fat. Shows empty screen if no 
+     * recipes exist.
+     */
     public void showAdvancedCalculator() {
         startScreen("Advanced Calculator");
         if (manager.getRecipes().isEmpty()) {
@@ -333,7 +357,12 @@ public class RecipeGUI extends JFrame {
         displayResults((Recipe) picker.getSelectedItem());
         finishScreen();
     }
-
+    
+    /**
+     * Shows a list of recipes saved to file, allows user
+     * to open or delete recipes. Shows empty screen with 
+     * no recipes.
+     */
     public void showSavedRecipes() {
     	 startScreen("Saved Recipes");
 
@@ -403,10 +432,8 @@ public class RecipeGUI extends JFrame {
     /** Fills the table and result label for one recipe. */
     public void displayResults(Recipe recipe) {
         currentRecipe = recipe;
-        System.out.println(recipe);
         tableModel.setRowCount(0);
         for (Ingredient i : recipe.getIngredients()) {
-        	System.out.println(i);
         	tableModel.addRow(new Object[] {i.getName(), String.format("%.0f", i.getQuantity()), i.getUnit(),
                  String.format("%.0f", i.getCaloriesPerUnit()), String.format("%.0f", i.getCalories()), 
                  String.format("%.0f", i.getProtein()), String.format("%.0f", i.getCarbs()), String.format("%.0f", i.getFat())});
@@ -419,7 +446,11 @@ public class RecipeGUI extends JFrame {
     }
 
     // ---------------- Button actions ----------------
-
+    
+    /**
+     * adds an Ingredient and all of its user chosen fields to a
+     * recipe.
+     */
     private void addIngredient() {
     	
     	if (ingredientNameField.getText().isBlank()) {
@@ -433,6 +464,18 @@ public class RecipeGUI extends JFrame {
     		JOptionPane.showMessageDialog(null, "Ingredient must contain a positive amount of calories");
     	}
     	
+    	else if (proteinField.getText().isBlank() || Double.parseDouble(proteinField.getText()) < 0) {
+    		JOptionPane.showMessageDialog(null, "Protein field must be filled out");
+    	}
+    	
+    	else if (carbsField.getText().isBlank() || Double.parseDouble(carbsField.getText()) < 0) {
+    		JOptionPane.showMessageDialog(null, "Carbs field must be filled out");
+    	}
+    	
+    	else if (fatField.getText().isBlank() || Double.parseDouble(fatField.getText()) < 0) {
+    		JOptionPane.showMessageDialog(null, "Fat field must be filled out");
+    	}
+    	
     	
     	else {
     		String name = ingredientNameField.getText();
@@ -443,7 +486,7 @@ public class RecipeGUI extends JFrame {
     		double fat = Double.parseDouble(fatField.getText());
     		double protein = Double.parseDouble(proteinField.getText());
         
-    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein = 0, carbs = 0, fat = 0);
+    		Ingredient ingredient = new Ingredient(name, qty, unit, cal, protein, carbs, fat);
     		currentRecipe.addIngredient(ingredient);
     		tableModel.addRow(new Object[] {name, qty, unit, cal, ingredient.getCalories()});
 
@@ -455,15 +498,18 @@ public class RecipeGUI extends JFrame {
     		fatField.setText("");
     	}
     }
-
+    
+    /**
+     * Saves a recipe to file and saves its fields to currentRecipe
+     */
     private void saveRecipe() {
     	if (recipeNameField.getText().isBlank()) {
     		JOptionPane.showMessageDialog(null, "Recipe must have a name");
     	}
     	
-    	else if (Integer.parseInt(servingsField.getText()) <= 0) {
-    	    JOptionPane.showMessageDialog(null, "Recipe must contain a positive amount of servings");
-    	   }
+    	else if (servingsField.getText().isBlank() || Double.parseDouble(servingsField.getText()) <= 0) {
+    		JOptionPane.showMessageDialog(null, "Recipe must have a positive amount of servings");
+    	}
     	
     	else {
     		currentRecipe.setName(recipeNameField.getText());

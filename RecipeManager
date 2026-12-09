@@ -8,7 +8,10 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
-/** Holds all recipes. Saving/loading to a file is not done yet (Task 1). */
+/** Holds all recipes and saves/loads to a file
+ * 
+ * @author Zac Maser
+ */
 public class RecipeManager {
 
     private ArrayList<Recipe> recipes;
@@ -98,7 +101,7 @@ public class RecipeManager {
                             recipes.add(current);
                             current = null;
                         }
-                        break;
+                        break;	
                 }
             }
         }
